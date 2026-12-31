@@ -5,13 +5,16 @@ jobs:
   request-activation-file:
     runs-on: ubuntu-latest
     steps:
-      - name: Request manual activation file
-        uses: game-ci/request-activation-file@v2
+      - name: Generate manual activation file
+        uses: docker://unityci/editor:ubuntu-2022.3.20f1-base-1
+        env:
+          UNITY_EXITCODE: 0
         with:
-          targetPlatform: Android
+          args: -batchmode -nographics -logFile /dev/stdout -createManualActivationFile -quit
+      - name: Rename alf file
+        run: mv *.alf Unity_license.alf || true
       - name: Upload license request file
         uses: actions/upload-artifact@v4
         with:
           name: unity-license-request
           path: Unity_*.alf
-          
