@@ -1,0 +1,17 @@
+name: Activate Unity License
+on:
+  workflow_dispatch:
+jobs:
+  request-activation-file:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request manual activation file
+        uses: game-ci/request-activation-file@v2
+        with:
+          targetPlatform: Android
+      - name: Upload license request file
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-license-request
+          path: Unity_*.alf
+          
